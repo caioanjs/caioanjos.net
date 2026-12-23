@@ -1,0 +1,27 @@
+[
+    {
+        "file": "images/luna.jpg",
+        "title": "Luna",
+        "description": "my cat luna"
+    },
+    {
+        "file": "images/maya.png",
+        "title": "Maya",
+        "description": "my dog maya"
+    },
+    {
+        "file": "images/maya2.png",
+        "title": "Maya",
+        "description": "my dog, maya, this picture is also the cover of my song 'intermittent flow'"
+    },
+    {
+        "file": "images/tree.png",
+        "title": "Tree",
+        "description": "a tree that i saw on my way to school"
+    },
+    {
+        "file": "images/building.png",
+        "title": "Building",
+        "description": "a building"
+    }
+]

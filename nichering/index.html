@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nichering / caioanjos.net</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+<body>
+    <div class="main">
+        <div class="content">
+            <div class="nav">
+
+                <div class="nav-header">
+                <a href="/">
+                <h1>caio anjos</h1>
+                <h2><i>caioanjos.net</i></h2>
+                </a>
+                </div>
+                
+                <nav>
+                    <a href="/">home</a>
+                    <a href="\sitemap/">sitemap</a>
+                    <a href="https://caioanjos.atabook.org/">guestbook</a>
+                </nav>
+            </div>
+
+            <h2>nichering</h2>
+            <h3>the coolest and nichest fucking webring ever made</h3>
+            <div id="webringulist"></div>
+<noscript>Please enable JavaScript to view the member list.</noscript>
+<br>
+
+
+<div>
+    <a href="https://caioanjos.neocities.org/nichering/">    
+    <img src="/nichering/nichering-logo.png" width="184px" height="48px">
+    </a>
+    <br>
+    <div>
+    <a href="https://caioanjos.neocities.org/nichering/?action=previous">previous</a>
+    <a href="https://caioanjos.neocities.org/nichering/?action=random">random</a>
+    <a href="https://caioanjos.neocities.org/nichering/?action=next">next</a>
+    </div>
+</div>
+
+
+    
+
+</body>
+</html>
+<script>
+  // List of members. You need to update this by hand. 
+  const members = [
+    {
+      url: "https://caioanjos.neocities.org/",
+      title: "caio anjos"
+    },
+    {
+      url: "https://ferretville.neocities.org/",
+      title: "kieran"
+    },
+    {
+      url: "https://ari-cash.neocities.org/",
+      title: "ari cash"
+    },
+    {
+      url: "https://necho.neocities.org/",
+      title: "nechomart"
+    },
+    {
+      url: "https://kzero.neocities.org/",
+      title: "kzero"
+    },
+  ];
+</script>
+<script>
+    // Webringu Webring Script by PetraPixel (https://petrapixel.neocities.org/coding/webringu)
+// Version: 1.0.2 (2026-03-26)
+// Press Ctrl+S to download this file.
+
+document.addEventListener("DOMContentLoaded", function () {
+  const action = window.location.search
+    .substr(1)
+    .replace("action=", "")
+    .replace(".html", "")
+    .toLowerCase();
+  if (action && document.referrer) doAction(action);
+
+  const membersListEl = document.querySelector("#webringulist");
+  if (membersListEl) createMembersList(membersListEl);
+
+  const membersCountEl = document.querySelector("#webringucount");
+  if (membersCountEl) membersCountEl.innerHTML = members.length;
+});
+
+function doAction(action) {
+  const referrerSplit = document.referrer
+    .replace("http://", "")
+    .replace("https://", "")
+    .split("/");
+  const referrerCleaned = referrerSplit[0];
+
+  const index = members.findIndex((member) =>
+    member.url.includes(referrerCleaned),
+  );
+  if (index == -1) {
+    console.error(referrerCleaned + " not found in webring member list.");
+    return;
+  }
+
+  let indexToRedirectTo = 0;
+  if (action == "next") {
+    indexToRedirectTo = index + 1 == members.length ? 0 : index + 1;
+  } else if (action == "previous") {
+    indexToRedirectTo = index - 1 == -1 ? members.length - 1 : index - 1;
+  } else if (action == "random") {
+    indexToRedirectTo = index;
+    while (indexToRedirectTo == index) {
+      indexToRedirectTo = Math.floor(Math.random() * members.length);
+    }
+  } else {
+    console.error("Webring Error: Wrong action.");
+    return;
+  }
+
+  window.location.replace(members[indexToRedirectTo].url);
+}
+
+function generateRandomItem(items, excludedItem) {
+  let randomItem = items[Math.floor(Math.random() * items.length)];
+  while (randomItem == excludedItem) {
+    randomItem = items[Math.floor(Math.random() * items.length)];
+  }
+  return randomItem;
+}
+
+function createMembersList(el) {
+  const hasDescription = members[0].description ? true : false;
+
+  let output = `<table class="webring-members">
+    <thead>
+      <tr>
+        <th>Member</th>
+        <th>Website</th>
+        ${hasDescription ? `<th>Description</th>` : ""}
+      </tr>
+    </thead>
+    <tbody>`;
+
+  members.forEach((member) => {
+    let prettyUrl = member.url.replace("https://", "").replace("http://", "");
+    prettyUrl = prettyUrl.endsWith("/") ? prettyUrl.slice(0, -1) : prettyUrl;
+    output += `<tr>
+        <td>${member.title}</td>
+        <td><a href="${member.url}">${member.buttonUrl ? `<img src="${member.buttonUrl}" width="88" />` : ""}<div>${prettyUrl}</div></a></td>
+		${hasDescription ? `<td>${member.description ? member.description : ""}</td>` : ""}
+      </tr>`;
+  });
+
+  output += `</tbody>
+  </table>`;
+  el.innerHTML = output;
+}
+</script>

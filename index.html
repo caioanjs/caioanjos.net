@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>caioanjos.net</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+<body>
+    <div class="main">
+        <p style="color: white; font-weight: normal; background-color: red; text-align: center;">this website is still under construction!</p>
+        <div id="image-container">
+            <img id="random-img" src="" alt="">
+            <p id="img-desc" class="image-description"></p>
+        </div>
+        <div class="content">
+            <div class="nav">
+
+                <div class="nav-header">
+                <a href="/">
+                <h1>caio anjos</h1>
+                <h2><i>caioanjos.net</i></h2>
+                </a>
+                </div>
+
+                <nav>
+                    <a href="\sitemap/">sitemap</a>
+                    <a href="https://caioanjos.atabook.org/">guestbook</a>
+                </nav>
+            </div>
+            <!--<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eleifend id augue ac euismod. Aliquam dapibus dictum eros vestibulum commodo. Curabitur egestas auctor neque non venenatis. Phasellus imperdiet pellentesque velit malesuada commodo. Nullam convallis dui rhoncus justo aliquam auctor. Maecenas ut malesuada augue. Morbi molestie ante eleifend turpis tincidunt varius. Nunc aliquam enim sit amet metus hendrerit, vel venenatis dui bibendum. </p>!-->
+            <div id="statuscafe"><div id="statuscafe-username"></div><div id="statuscafe-content"></div></div><script src="https://status.cafe/current-status.js?name=caioanjos" defer></script>
+
+
+            <div class="listening-container">
+                <h3>what i'm listening to right now:</h3>
+                <div id="listening" class="listening">
+                    <div id="trackInfo" class="listening">
+                        <p id="trackName"></p>
+                        <p id="artistName">nothing playing at the moment ..</p>
+                    </div>
+                </div>
+            </div>
+<br>
+            <div>
+                <a href="https://caioanjos.net/nichering/">    
+                <img src="https://caioanjos.net/nichering/nichering-logo.png" width="184px" height="48px">
+                </a>
+                <br>
+                <div>
+                <a href="https://caioanjos.net/nichering/?action=previous">previous</a>
+                <a href="https://caioanjos.net/nichering/?action=random">random</a>
+                <a href="https://caioanjos.net/nichering/?action=next">next</a>
+                </div>
+            </div>  
+<br>
+            <a href="https://88x31.lol">
+                <img src="https://88x31.lol/counter4.gif"
+                    alt="88x31 - Visitor counter" width="88" height="31" />
+            </a>
+            
+
+            <div class="find-me">
+                <a href="https://www.last.fm/user/anjoskron" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-lastfm"></i>
+                </a>
+                <a href="https://x.com/caioanjso" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="https://youtube.com/@caioanjso" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        // da photo thing
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch("images.json")
+                .then(response => response.json())
+                .then(data => {
+                    const randomIndex = Math.floor(Math.random() * data.length);
+                    const selected = data[randomIndex];
+
+                    const img = document.getElementById("random-img");
+                    img.src = selected.file;
+                    img.alt = selected.title;
+
+                    const desc = document.getElementById("img-desc");
+                    if (desc) desc.textContent = selected.description || "";
+                })
+                .catch(error => console.error("Error loading images.json:", error));
+        });
+
+        // lastfm now playing
+        // this script is under the MIT license (https://max.nekoweb.org/resources/license.txt)
+        const USERNAME = "anjoskron";
+        const BASE_URL = `https://lastfm-last-played.biancarosa.com.br/${USERNAME}/latest-song`;
+
+        const getTrack = async () => {
+            const request = await fetch(BASE_URL);
+            const json = await request.json();
+
+            let isPlaying = json.track['@attr']?.nowplaying || false;
+
+            if (!isPlaying) {
+                return;
+            }
+
+            document.getElementById("listening").innerHTML = `
+                <img src="${json.track.image[1]['#text']}">
+                <div id="trackInfo">
+                    <h3 id="trackName">${json.track.name}</h3>
+                    <p id="artistName">${json.track.artist['#text']}</p>
+                </div>
+            `;
+        };
+
+        getTrack();
+        setInterval(() => { getTrack(); }, 10000);
+    </script>
+</body>
+</html>
