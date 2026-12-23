@@ -32,7 +32,7 @@ jobs:
     - name: Deploy to neocities
       uses: bcomnes/deploy-to-neocities@v3
       with:
-        api_key: ${{ secrets.NEOCITIES_API_TOKEN }}
+        api_key: $
         cleanup: true
         dist_dir: public
         protected_files: 'dropbox/*'
