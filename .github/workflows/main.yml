@@ -8,7 +8,6 @@ on:
 
 env:
   FORCE_COLOR: 1
-  node_version: lts/*
 
 concurrency: # prevent concurrent deploys doing strange things
   group: deploy-to-neocities
@@ -20,14 +19,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    # Set up any tools and build steps here
-    # This example uses a Node.js toolchain to build a site
-    - name: Use Node.js
-      uses: actions/setup-node@v7
-      with:
-        node-version: ${{ env.node_version }}
-    - run: npm i
-    - run: npm run build
+    - name: Prepare static site
+      run: |
+        mkdir -p public
+        tar --exclude=.git --exclude=.github --exclude=public -cf - . | tar -xf - -C public
     # When the dist_dir is ready, deploy it to neocities
     - name: Deploy to neocities
       uses: bcomnes/deploy-to-neocities@v3
